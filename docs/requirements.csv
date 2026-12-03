@@ -8,7 +8,7 @@ FR-06,FR,,"Activities section shows martial arts (Kyokushin karate, boxing), sin
 FR-07,FR,,"Projects section shows the security part of the Online Shop team project, security tools used at a beginner level and network device hardening skills",high,1
 FR-08,FR,,"Plans section describes the goal of becoming a cybersecurity specialist and next learning steps",high,1
 FR-09,FR,,"Contact section offers a mailto link to the university e-mail and links to GitHub and TikTok; a privacy section states what the site does and does not collect",high,1
-FR-10,FR,,"Navigation links to every section; on screens below 768 px it collapses into a menu button (data-testid=menu) that also contains the language buttons",high,1
+FR-10,FR,,"Navigation links to every section; on screens below 1100 px the section links collapse into a menu button (data-testid=menu) while the language buttons stay visible in the header",high,1
 FR-11,FR,,"Sections reveal with motion animations on scroll; animations are disabled when the user prefers reduced motion",medium,2
 FR-12,FR,,"A custom 404 page in three languages leads the visitor back to the home page",medium,2
 NFR-01,NFR,,"Responsiveness: layout works from 375 px to 1920 px wide with no horizontal scrolling",high,1

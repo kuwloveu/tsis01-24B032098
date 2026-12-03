@@ -86,3 +86,4 @@ No supervision checkpoint with the teacher took place before this baseline was w
 | Date | Source of change | Change |
 | --- | --- | --- |
 | 2026-12-03 | Baseline | Initial requirements (this document) |
+| 2026-12-03 | Iteration 1, first build | FR-10: menu breakpoint changed from 768 px to 1100 px (kk/ru navigation did not fit at 768–1099 px). Heading font changed from JetBrains Mono to IBM Plex Mono (Kazakh letters missing). |
