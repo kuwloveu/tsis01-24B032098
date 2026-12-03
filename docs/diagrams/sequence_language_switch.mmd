@@ -1,0 +1,29 @@
+%% Sequence diagram: loading the page and switching language
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant M as main.js
+    participant I as i18n.js (dictionary)
+    participant S as localStorage
+
+    V->>B: Open https://<subdomain>/
+    B->>M: DOMContentLoaded
+    M->>S: getItem("lang")
+    alt saved language exists
+        S-->>M: "ru"
+    else no saved language
+        M->>B: navigator.language
+        B-->>M: "kk-KZ" -> kk (else ru, else en)
+    end
+    M->>I: dictionary[lang]
+    I-->>M: strings
+    M->>B: fill every [data-i18n], set html lang, title, meta description
+    M->>B: mark active button (aria-pressed)
+
+    V->>B: Click button data-testid="lang-en"
+    B->>M: click handler
+    M->>I: dictionary["en"]
+    I-->>M: strings
+    M->>B: re-render texts, html lang = "en"
+    M->>S: setItem("lang", "en")
+    Note over M,S: If localStorage is blocked, the switch still works for the current visit

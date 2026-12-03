@@ -1,0 +1,30 @@
+%% Component diagram of the static website
+flowchart LR
+    subgraph Host["InfinityFree (Apache, HTTPS)"]
+        HT[".htaccess<br/>HTTPS redirect, security headers,<br/>ErrorDocument 404"]
+        subgraph Pages
+            IDX["index.html<br/>semantic sections, EN fallback text,<br/>data-i18n keys, data-section, data-testid"]
+            E404["404.html"]
+        end
+        subgraph Assets["assets/"]
+            CSS["css/style.css<br/>layout, theme, responsive, motion"]
+            I18N["js/i18n.js<br/>kk / ru / en dictionaries"]
+            MAIN["js/main.js<br/>language switcher, mobile menu,<br/>scroll reveal, active section"]
+            IMG["img/<br/>photo, favicon"]
+            FNT["fonts/<br/>self-hosted woff2 (OFL)"]
+        end
+    end
+    BR(["Visitor's browser"])
+    LS[("localStorage<br/>key: lang")]
+
+    BR -- HTTPS --> HT
+    HT --> IDX
+    HT --> E404
+    IDX --> CSS
+    IDX --> MAIN
+    E404 --> CSS
+    E404 --> MAIN
+    MAIN --> I18N
+    MAIN <--> LS
+    CSS --> FNT
+    IDX --> IMG

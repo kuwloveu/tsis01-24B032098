@@ -1,0 +1,15 @@
+%% Sitemap of the TSIS #01 personal website
+flowchart TD
+    HOME["index.html<br/>one-page site"]
+    HOME --> NAV["Header: navigation + language buttons KK / RU / EN<br/>(mobile: menu button)"]
+    HOME --> S1["#intro<br/>name, introduction, photo"]
+    HOME --> S2["#education<br/>KBTU, major, gymnasium"]
+    HOME --> S3["#subjects<br/>completed courses"]
+    HOME --> S4["#activities<br/>sport, music, work, TikTok"]
+    HOME --> S5["#projects<br/>Online Shop security, tools, network hardening"]
+    HOME --> S6["#plans<br/>cybersecurity career"]
+    HOME --> S7["#contact<br/>e-mail, GitHub, TikTok"]
+    HOME --> S8["#privacy<br/>privacy statement"]
+    ERR["404.html<br/>error page, link home"] -.-> HOME
+    S5 -. external .-> EXT1["github.com/AltairAbenov/BIS-Project"]
+    S7 -. external .-> EXT2["mailto / github.com/kuwloveu / tiktok.com/@pddtest_ramazan"]
