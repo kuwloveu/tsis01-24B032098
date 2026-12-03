@@ -1,0 +1,23 @@
+PASS same keys in kk/ru/en 104 keys
+PASS all used keys exist []
+PASS charset+viewport 
+PASS data-section all 8 ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy']
+PASS images have alt 
+PASS no http:// assets 
+PASS switch kk: html lang kk | Хасанов Рамазан — ҚБТУ студенті, болашақ киберқауіпсіздік маманы | Хасанов Рамазан
+PASS switch ru: html lang ru | Хасанов Рамазан — студент КБТУ, будущий специалист по кибербезопасности | Хасанов Рамазан
+PASS switch en: html lang en | Khassanov Ramazan — KBTU student, future cybersecurity specialist | Khassanov Ramazan
+PASS lang remembered after reload (en) 
+PASS no console errors 
+PASS no failed/4xx requests []
+PASS first visit uses browser lang ru 
+PASS 375 no horizontal scroll [375, 375]
+PASS menu button visible 
+PASS lang buttons visible on mobile 
+PASS menu closes after link 
+PASS scrolled to projects 
+PASS 375 kk no horizontal scroll [375, 375]
+PASS reduced motion: reveal visible without scroll 
+PASS 404 kk Бет табылмады — Хасанов Рамазан
+
+21/21 passed
