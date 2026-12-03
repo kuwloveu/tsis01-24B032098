@@ -1,1 +1,41 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch the language between Kazakh, Russian and English from every main section via buttons lang-kk, lang-ru, lang-en; all text, the page title and <html lang> change",high,1
+FR-02,FR,,"The chosen language is remembered in localStorage; on the first visit the browser language is used (kk, ru, else en)",high,1
+FR-03,FR,,"Intro section shows the name, a short introduction, the cybersecurity focus and a profile photo with alt text",high,1
+FR-04,FR,,"Education section shows KBTU, School of Information Technology and Engineering, Information Systems major, 3rd year, and the previous school (Gymnasium No. 56 named after K. Satpayev)",high,1
+FR-05,FR,,"Subjects section lists completed courses (Computer Networks, Principles of Programming 1 and 2, Algorithms and Data Structures, Databases, OOP) with an accurate one-line description each",high,1
+FR-06,FR,,"Activities section shows martial arts (Kyokushin karate, boxing), singing and guitar, work experience (partner of the PDD Test service, family electronics business) and the TikTok account with a link",high,1
+FR-07,FR,,"Projects section shows the security part of the Online Shop team project, security tools used at a beginner level and network device hardening skills",high,1
+FR-08,FR,,"Plans section describes the goal of becoming a cybersecurity specialist and next learning steps",high,1
+FR-09,FR,,"Contact section offers a mailto link to the university e-mail and links to GitHub and TikTok; a privacy section states what the site does and does not collect",high,1
+FR-10,FR,,"Navigation links to every section; on screens below 768 px it collapses into a menu button (data-testid=menu) that also contains the language buttons",high,1
+FR-11,FR,,"Sections reveal with motion animations on scroll; animations are disabled when the user prefers reduced motion",medium,2
+FR-12,FR,,"A custom 404 page in three languages leads the visitor back to the home page",medium,2
+NFR-01,NFR,,"Responsiveness: layout works from 375 px to 1920 px wide with no horizontal scrolling",high,1
+NFR-02,NFR,,"Accessibility: semantic landmarks, skip link, visible keyboard focus, alt text on every image, text contrast at least 4.5:1 (WCAG 2.1 AA)",high,2
+NFR-03,NFR,,"Privacy: no phone number, home address, grades, documents, cookies, analytics or third-party trackers",high,1
+NFR-04,NFR,,"Security: site served only over HTTPS, no http:// assets, no external scripts, no secrets in the repository, security headers set in .htaccess",high,2
+NFR-05,NFR,,"Performance: total transfer of the home page under 1 MB, Lighthouse performance score at least 90 on mobile",medium,2
+NFR-06,NFR,,"Maintainability: translations are kept in one file (i18n.js) separated from markup and styles; README and AGENTS describe conventions",medium,1
+NFR-07,NFR,,"Usability: the language selector is visible or one tap away from any scroll position; structure and terms are the same in all three languages",high,1
+NFR-08,NFR,,"Compatibility: works in the latest Chrome, Safari and Firefox on desktop and Safari / Chrome on mobile; UTF-8 renders Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) correctly",high,2
+US-01,US,FR-01,"As a Kazakh-speaking visitor I want to read the whole site in Kazakh so that I understand it in my language",high,1
+AC-01,AC,US-01,"Given the home page in any language, When I click KK, Then all visible text, the menu and the title are in Kazakh and <html lang> is kk",high,1
+AC-02,AC,US-01,"Given the site is in Kazakh, When I click RU and then EN, Then the text switches to Russian and then English and <html lang> becomes ru and then en",high,1
+US-02,US,FR-02,"As a returning visitor I want the site to remember my language so that I do not choose it again",medium,1
+AC-03,AC,US-02,"Given I selected EN earlier, When I reload the page, Then the site opens in English",medium,1
+US-03,US,FR-10,"As a phone user I want a compact menu so that I can reach any section and change language on a small screen",high,1
+AC-04,AC,US-03,"Given a 375 px wide screen, When I open the page, Then there is no horizontal scrolling and the menu button is visible",high,1
+AC-05,AC,US-03,"Given a 375 px wide screen, When I tap the menu button and choose a section, Then the page scrolls to that section and the menu closes",high,1
+US-04,US,FR-04,"As a recruiter I want to see education and completed subjects so that I can judge the academic background",high,1
+AC-06,AC,US-04,"Given the home page, When I open Education and Subjects, Then I see KBTU, the major, the previous school and six completed courses with descriptions",high,1
+US-05,US,FR-07,"As a cybersecurity mentor I want to see real security work so that I can judge practical skills",high,1
+AC-07,AC,US-05,"Given the Projects section, When I read it, Then I see the Online Shop security work (scrypt hashing, login lockout, CSRF, CSP) and a working link to the repository",high,1
+US-06,US,FR-09,"As a visitor I want to contact the author without exposing more data than needed so that communication is safe for both sides",high,1
+AC-08,AC,US-06,"Given the Contact section, When I click the e-mail link, Then my mail client opens with r_khassanov@kbtu.kz and no phone number or address is shown anywhere",high,1
+AC-09,AC,US-06,"Given the Privacy section, When I read it, Then it states that no cookies, analytics or forms are used and only the language choice is stored in the browser",high,1
+US-07,US,NFR-02,"As a keyboard or screen-reader user I want accessible navigation so that I can use the site without a mouse",high,2
+AC-10,AC,US-07,"Given the home page, When I press Tab, Then a skip link appears first and every link and button shows a visible focus outline",high,2
+AC-11,AC,US-07,"Given my system has reduced motion enabled, When I scroll, Then content is shown without movement animations",medium,2
+US-08,US,FR-12,"As a visitor who followed a wrong link I want a helpful error page so that I do not get lost",medium,2
+AC-12,AC,US-08,"Given a non-existing URL on the site, When I open it, Then a 404 page in my language offers a link back home",medium,2
