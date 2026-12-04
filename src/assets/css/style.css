@@ -309,9 +309,9 @@ main:focus { outline: none; }
 .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
 .toast:empty { display: none; }
 html.leet {
-  --accent: #6ee7a0;
-  --accent-dim: rgba(110, 231, 160, 0.14);
-  --accent-ink: #07140c;
+  --accent: #ff5f57;
+  --accent-dim: rgba(255, 95, 87, 0.16);
+  --accent-ink: #1a0605;
 }
 
 /* ---------- Buttons and links ---------- */
