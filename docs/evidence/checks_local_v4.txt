@@ -1,0 +1,42 @@
+PASS same keys in kk/ru/en 106 keys
+PASS all used keys exist []
+PASS charset+viewport 
+PASS data-section all 8 ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy']
+PASS images have alt 
+PASS no http:// assets 
+PASS switch kk: html lang kk | Хасанов Рамазан — ҚБТУ студенті, болашақ киберқауіпсіздік маманы | Хасанов Рамазан
+PASS switch ru: html lang ru | Хасанов Рамазан — студент КБТУ, будущий специалист по кибербезопасности | Хасанов Рамазан
+PASS switch en: html lang en | Khassanov Ramazan — KBTU student, future cybersecurity specialist | Khassanov Ramazan
+PASS lang remembered after reload (en) 
+PASS no console errors 
+PASS no failed/4xx requests []
+PASS first visit uses browser lang ru 
+PASS 375 no horizontal scroll [375, 375]
+PASS menu button visible 
+PASS lang buttons visible on mobile 
+PASS menu closes after link 
+PASS scrolled to projects 
+PASS 5 taps on logo enable l33t (mobile) 
+PASS 375 kk no horizontal scroll [375, 375]
+PASS decrypt settles to ru title + aria-label ['Проекты и навыки', 'Проекты и навыки', 'Проекты и навыки']
+PASS decrypt re-runs on lang switch (kk) ['Жобалар мен дағдылар', 'Жобалар мен дағдылар']
+PASS sudo enables l33t mode ['en', True, True, 'Pr0j3c75 & 5k1ll5']
+PASS Esc leaves l33t mode back to kk ['kk', False, 'Жобалар мен дағдылар']
+PASS lang button leaves l33t mode 
+PASS no console errors (decrypt/leet) []
+PASS R-01 opening menu moves focus to first link 
+PASS R-02 first Esc closes menu only, l33t stays ['false', True]
+PASS R-02 second Esc leaves l33t 
+PASS R-03 lang button names contain visible text 
+PASS reduced motion: reveal visible without scroll 
+PASS 404 kk Бет табылмады — Хасанов Рамазан
+PASS V-01 i18n.js blocked: English HTML kept ['Khassanov Ramazan — KBTU student, future cybersecurity specialist', 'Khassanov Ramazan', 'en']
+PASS V-01b i18n.js blocked + scroll: no errors, heading stays English [] Projects & skills
+PASS V-02 root badge visible at 375 px in l33t 
+PASS V-03 l33t keeps real alt / aria-labels ['Portrait of Khassanov Ramazan', 'Open menu', 'Projects & skills']
+PASS V-07 lang button leaving l33t shows logged-out toast in ru [ ВЫХОД ИЗ СИСТЕМЫ ]
+PASS V-04 no element wider than 375 px (box measurement, not scrollWidth) 0
+PASS V-06 no-JS 375 px: links visible, no dead menu button, no h-scroll ['none', 'visible', True]
+PASS V-08 scan line runs once, under 5 s ['4s', '1']
+
+40/40 passed
