@@ -4,11 +4,11 @@
 
 - Khassanov Ramazan, student ID 24B032098
 - KBTU, School of Information Technology and Engineering, Information Systems, 3rd year
-- Software Engineering, group: Thursday 14:00-17:00
+- Software Engineering, group: Thu, 14 - 17
 
 ## Links
 
-- Website: to be added after deployment (InfinityFree, HTTPS)
+- Website: https://khassanov-ramazan.freedev.app (InfinityFree free subdomain, HTTPS)
 - Repository: https://github.com/kuwloveu/tsis01-24B032098
 - Vibe-coding assistant: Claude (claude.ai), see `ai/` and `docs/05_ai_review.md`
 

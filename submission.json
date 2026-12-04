@@ -1,11 +1,11 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B032098",
+  "full_name": "Khassanov Ramazan",
+  "group": "Thu, 14 - 17",
+  "site_url": "https://khassanov-ramazan.freedev.app",
+  "repo_url": "https://github.com/kuwloveu/tsis01-24B032098",
   "release_tag": "v1.0",
-  "vibe_platform": "",
+  "vibe_platform": "Claude",
   "vibe_project_url": "",
   "languages": [
     "kk",
@@ -13,5 +13,9 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "InfinityFree runs a JavaScript browser check on the first visit and sets a technical cookie (__test) before serving the site; the site itself sets no cookies",
+    "Kazakh and Russian texts are rendered by JavaScript; with JavaScript disabled the page shows the English version",
+    "Free hosting: occasional InfinityFree control panel / FTP outages (status.infinityfree.com)"
+  ]
 }
