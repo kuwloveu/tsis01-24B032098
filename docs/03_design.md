@@ -97,7 +97,7 @@ See the sequence diagram for the exact flow.
 | DD-03 | No contact form and no authentication; `mailto:` link | PHP form with mail(); login area | No visitor input means no injection, spam or data-retention risk; no private content needs protection | Visitor needs a mail client; e-mail address is public |
 | DD-04 | Self-hosted fonts and no third-party scripts or CDNs | Google Fonts, animation library (GSAP) from a CDN | No visitor IP sent to third parties, strict Content-Security-Policy possible (`default-src 'self'`) | Font files add ~100 KB; animations written by hand |
 | DD-06 | Multilingual greeting and l33t mode built into the page (no splash screen, no extra visible language button) | Full-screen "hello in many languages" splash that requires scrolling; a fourth visible language button | Automated grader and keyboard users get the real content at once; exactly three languages stay visible as required | The easter egg is hidden, so most visitors will not find it |
-| DD-05 | Animations with CSS transitions + IntersectionObserver, disabled for `prefers-reduced-motion` | Scroll-jacking or canvas effects | Smooth on phones (only `transform`/`opacity`), accessible | Less spectacular than heavy motion libraries |
+| DD-05 | Animations with CSS transitions + IntersectionObserver, disabled for `prefers-reduced-motion` | Scroll-jacking or canvas effects | Smooth on phones (only `transform`/`opacity`), accessible | Less spectacular than heavy motion libraries. Exception (review V-05): the intro typing effect animates `clip-path` for 0.5 s per line on load. |
 
 ## Reused components
 
