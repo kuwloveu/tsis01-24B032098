@@ -3,14 +3,16 @@ FR-01,FR,,"Visitor can switch the language between Kazakh, Russian and English f
 FR-02,FR,,"The chosen language is remembered in localStorage; on the first visit the browser language is used (kk, ru, else en)",high,1
 FR-03,FR,,"Intro section shows the name, a short introduction, the cybersecurity focus and a profile photo with alt text",high,1
 FR-04,FR,,"Education section shows KBTU, School of Information Technology and Engineering, Information Systems major, 3rd year, and the previous school (Gymnasium No. 56 named after K. Satpayev)",high,1
-FR-05,FR,,"Subjects section lists completed courses (Computer Networks, Principles of Programming 1 and 2, Algorithms and Data Structures, Databases, OOP) with an accurate one-line description each",high,1
-FR-06,FR,,"Activities section shows martial arts (Kyokushin karate, boxing), singing and guitar, work experience (partner of the PDD Test service, family electronics business) and the TikTok account with a link",high,1
+FR-05,FR,,"Subjects section lists completed courses (Computer Networks, Web Development, Architecture of Computer Systems, Algorithms and Data Structures, Databases, OOP) with an accurate one-line description each",high,1
+FR-06,FR,,"Activities section shows martial arts (Kyokushin karate, boxing), singing and guitar, work experience (partner of the PDD Test information system (manages driving-school student logins and access as an individual entrepreneur, B2B), family electronics business) and the TikTok account with a link",high,1
 FR-07,FR,,"Projects section shows the security part of the Online Shop team project, security tools used at a beginner level and network device hardening skills",high,1
 FR-08,FR,,"Plans section describes the goal of becoming a cybersecurity specialist and next learning steps",high,1
 FR-09,FR,,"Contact section offers a mailto link to the university e-mail and links to GitHub and TikTok; a privacy section states what the site does and does not collect",high,1
 FR-10,FR,,"Navigation links to every section; on screens below 1100 px the section links collapse into a menu button (data-testid=menu) while the language buttons stay visible in the header",high,1
 FR-11,FR,,"Sections reveal with motion animations on scroll; animations are disabled when the user prefers reduced motion",medium,2
 FR-12,FR,,"A custom 404 page in three languages leads the visitor back to the home page",medium,2
+FR-13,FR,,"Section headings appear with a decrypt animation (random characters of the current alphabet resolve into the real text) on first appearance and on language switch; the heading's accessible name always holds the real text",low,2
+FR-14,FR,,"Hidden easter egg: typing sudo (or tapping the logo 5 times) switches the site into a l33t mode with a root badge; Esc or any language button leaves it; it is not saved",low,2
 NFR-01,NFR,,"Responsiveness: layout works from 375 px to 1920 px wide with no horizontal scrolling",high,1
 NFR-02,NFR,,"Accessibility: semantic landmarks, skip link, visible keyboard focus, alt text on every image, text contrast at least 4.5:1 (WCAG 2.1 AA)",high,2
 NFR-03,NFR,,"Privacy: no phone number, home address, grades, documents, cookies, analytics or third-party trackers",high,1
@@ -39,3 +41,6 @@ AC-10,AC,US-07,"Given the home page, When I press Tab, Then a skip link appears 
 AC-11,AC,US-07,"Given my system has reduced motion enabled, When I scroll, Then content is shown without movement animations",medium,2
 US-08,US,FR-12,"As a visitor who followed a wrong link I want a helpful error page so that I do not get lost",medium,2
 AC-12,AC,US-08,"Given a non-existing URL on the site, When I open it, Then a 404 page in my language offers a link back home",medium,2
+US-09,US,FR-13,"As a visitor interested in security I want small cybersecurity-themed details so that the site feels personal and memorable",low,2
+AC-13,AC,US-09,"Given I scroll to a section, When its heading appears, Then it resolves from random characters into the real title within about one second and screen readers get the real title",low,2
+AC-14,AC,US-09,"Given any page state, When I type sudo, Then the texts change to l33t, the html lang is en and a root badge appears; When I press Esc, Then the previous language returns",low,2

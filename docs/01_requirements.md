@@ -74,7 +74,9 @@ Priorities: high = needed for the definition of done, medium = expected quality,
 | 7 | Scroll / motion animations with reduced-motion fallback | FR-11, NFR-05 | medium | 2 | planned |
 | 8 | Custom 404 page in three languages | FR-12 | medium | 2 | planned |
 | 9 | Security headers via .htaccess, no external scripts | NFR-04 | medium | 2 | planned |
-| 10 | Profile photo with alt text | FR-03 | medium | 2 | planned |
+| 10 | Profile photo with alt text | FR-03 | medium | 2 | done |
+| 11 | Decrypt animation of section headings | FR-13 | low | 2 | done |
+| 12 | Hidden l33t mode easter egg | FR-14 | low | 2 | done |
 
 Iteration 1 (3–4 Dec 2026): items 1–5, a working trilingual site on the public URL.
 Iteration 2 (5–6 Dec 2026): items 6–10, tests, agentic review and corrections, release `v1.0`.
@@ -87,3 +89,5 @@ No supervision checkpoint with the teacher took place before this baseline was w
 | --- | --- | --- |
 | 2026-12-03 | Baseline | Initial requirements (this document) |
 | 2026-12-03 | Iteration 1, first build | FR-10: menu breakpoint changed from 768 px to 1100 px (kk/ru navigation did not fit at 768–1099 px). Heading font changed from JetBrains Mono to IBM Plex Mono (Kazakh letters missing). |
+| 2026-12-04 | Iteration 2, author review | FR-05: Principles of Programming 1 and 2 replaced with Web Development and Architecture of Computer Systems. FR-06: PDD Test work described as managing driving-school student logins as an individual entrepreneur (B2B). |
+| 2026-12-04 | Iteration 2, author idea | Added FR-13 (decrypt headings), FR-14 (l33t easter egg), US-09, AC-13, AC-14. Author's first idea, a full-screen multilingual "hello" splash that requires scrolling, was rejected: it could block the automated check and hurts keyboard and mobile use. |

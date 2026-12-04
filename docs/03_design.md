@@ -74,6 +74,13 @@ Every translatable element has a `data-i18n="key"` attribute (or `data-i18n-attr
 
 See the sequence diagram for the exact flow.
 
+### Decrypt headings and l33t mode (iteration 2)
+
+- Section headings carry `data-decrypt`. When a heading first enters the viewport, or the language changes while it is visible, `main.js` replaces not-yet-revealed characters with random characters of the current alphabet (Latin, Russian or Kazakh Cyrillic) and reveals the real text left to right in 0.5–1.1 s. Spaces and punctuation stay fixed, and the heading font is monospaced, so the width does not jump.
+- The heading `aria-label` is set to the real text on every render, so screen readers and automated checks never read the random characters. The main `<h1>` (name) is not animated on purpose.
+- The animation is skipped under `prefers-reduced-motion`; a newer run cancels an older one on the same element.
+- Easter egg: typing `sudo` or tapping the logo 5 times within 1.5 s switches to a l33t mode built from the English dictionary (a→4, e→3, i→1, o→0, s→5, t→7, b→8, g→6), with a green accent, a `root@rk:~#` badge and a status toast. `<html lang>` stays `en`. Esc or any language button returns to the selected language; the mode is never saved.
+
 ## Storage
 
 - No database and no server-side storage. Nothing about visitors is stored on the server.
@@ -88,6 +95,7 @@ See the sequence diagram for the exact flow.
 | DD-02 | Client-side i18n: one JS dictionary, English in HTML as fallback | Three copies of the page (`/kk/`, `/ru/`, `/en/`); PHP language routing | One markup to maintain, structure cannot drift between languages, instant switch without reload | kk/ru text needs JavaScript; search engines index English first |
 | DD-03 | No contact form and no authentication; `mailto:` link | PHP form with mail(); login area | No visitor input means no injection, spam or data-retention risk; no private content needs protection | Visitor needs a mail client; e-mail address is public |
 | DD-04 | Self-hosted fonts and no third-party scripts or CDNs | Google Fonts, animation library (GSAP) from a CDN | No visitor IP sent to third parties, strict Content-Security-Policy possible (`default-src 'self'`) | Font files add ~100 KB; animations written by hand |
+| DD-06 | Multilingual greeting and l33t mode built into the page (no splash screen, no extra visible language button) | Full-screen "hello in many languages" splash that requires scrolling; a fourth visible language button | Automated grader and keyboard users get the real content at once; exactly three languages stay visible as required | The easter egg is hidden, so most visitors will not find it |
 | DD-05 | Animations with CSS transitions + IntersectionObserver, disabled for `prefers-reduced-motion` | Scroll-jacking or canvas effects | Smooth on phones (only `transform`/`opacity`), accessible | Less spectacular than heavy motion libraries |
 
 ## Reused components

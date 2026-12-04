@@ -9,8 +9,8 @@ All text lives in one dictionary file, `src/assets/js/i18n.js`, with the same ke
 | navigation, buttons, title, meta description | Section names, language buttons, menu button, skip link, page title | yes | yes | yes | Author |
 | `intro` | Name (Хасанов Рамазан / Khassanov Ramazan), one-paragraph introduction, cybersecurity focus, profile photo | yes | yes | yes | Author; photo taken of and owned by the author |
 | `education` | KBTU, School of Information Technology and Engineering, Information Systems, 3rd year; Gymnasium No. 56 named after K. Satpayev | yes | yes | yes | Author |
-| `subjects` | Computer Networks, Principles of Programming 1 and 2, Algorithms and Data Structures, Databases, OOP, one line each | yes | yes | yes | Author (course names as in the KBTU curriculum) |
-| `activities` | Kyokushin karate and boxing; singing and guitar; partner of the PDD Test service; family electronics business (sold smartwatches, headphones and speakers from 13 to 16); TikTok @pddtest_ramazan (~5,000 followers, PDD theory and driving-test news) | yes | yes | yes | Author |
+| `subjects` | Computer Networks, Web Development, Architecture of Computer Systems, Algorithms and Data Structures, Databases, OOP, one line each | yes | yes | yes | Author (course names as in the KBTU curriculum) |
+| `activities` | Kyokushin karate and boxing; singing and guitar; partner of the PDD Test information system (manages driving-school student logins and access as an individual entrepreneur, B2B); family electronics business (sold smartwatches, headphones and speakers from 13 to 16); TikTok @pddtest_ramazan (~5,000 followers, PDD theory and driving-test news) | yes | yes | yes | Author |
 | `projects` | Security part of the BIS team project "Online Shop" (scrypt hashing with hash upgrade, lockout after 5 wrong passwords, CSRF and open-redirect protection, CSP headers, secret key outside code, tests); beginner-level tools: Nmap, Wireshark, Nessus, Hashcat, JCrypTool; network device hardening (SSH instead of Telnet, password encryption, ACL, port security) | yes | yes | yes | Author; facts from the author's BIS individual report; team repository github.com/AltairAbenov/BIS-Project (public) |
 | `plans` | Goal: cybersecurity specialist; next steps | yes | yes | yes | Author |
 | `contact` | E-mail r_khassanov@kbtu.kz, GitHub kuwloveu, TikTok @pddtest_ramazan | yes | yes | yes | Author |
@@ -21,7 +21,7 @@ External items:
 
 | Item | Source | Owner | License |
 | --- | --- | --- | --- |
-| Profile photo | Provided by the author | Khassanov Ramazan | All rights reserved, used with the owner's consent |
+| Profile photo | Provided by the author; cropped to 4:5, resized to 480×600, re-encoded as WebP and JPEG with all EXIF/metadata removed | Khassanov Ramazan | All rights reserved, used with the owner's consent |
 | Icons (menu, external link, e-mail, GitHub, TikTok outline) | Inline SVG drawn for this site | Author | Same as the site; brand names used only as text labels |
 | Fonts | Self-hosted via Fontsource (see LICENSES.md) | Font authors | SIL Open Font License 1.1 |
 
@@ -43,7 +43,7 @@ No certificates, diplomas or documents are published.
 | Date of birth, age | Omitted | Not needed |
 | Photo of the author | Public | Author's own photo, author consents |
 | Hobbies (karate, boxing, singing, guitar) | Public | Required content; no clubs, schedules or locations |
-| Work as PDD Test partner | Public, without figures | No income, prices, customers or accounts |
+| Work as PDD Test partner (individual entrepreneur, B2B) | Public, without figures | Role only; no income, prices, client names, driving-school names, logins or accounts |
 | Family electronics business | Public, general | No family names, business name, address or figures |
 | TikTok account | Public | Public account owned by the author |
 | GitHub username | Public | Professional link |
