@@ -2,7 +2,7 @@
   "student_id": "24B032098",
   "full_name": "Khassanov Ramazan",
   "group": "Thu, 14 - 17",
-  "site_url": "https://khassanov-ramazan.freedev.app",
+  "site_url": "https://rr-khassanov.infinityfree.me",
   "repo_url": "https://github.com/kuwloveu/tsis01-24B032098",
   "release_tag": "v1.0",
   "vibe_platform": "Claude",
@@ -14,8 +14,9 @@
   ],
   "has_auth": false,
   "known_limitations": [
-    "InfinityFree runs a JavaScript browser check on the first visit and sets a technical cookie (__test) before serving the site; the site itself sets no cookies",
+    "InfinityFree runs a JavaScript browser check on the first visit (redirect to ?i=1) and sets a technical cookie before serving the site; the site itself sets no cookies",
     "Kazakh and Russian texts are rendered by JavaScript; with JavaScript disabled the page shows the English version",
-    "Free hosting: occasional InfinityFree control panel / FTP outages (status.infinityfree.com)"
+    "Free hosting: occasional InfinityFree control panel / FTP outages (status.infinityfree.com)",
+    "Automated header scanners (e.g. securityheaders.com) receive the InfinityFree anti-bot page instead of the site, so they do not see the security headers; the Content-Security-Policy from .htaccess was verified in a real browser (inline script, external image and external fetch were blocked)"
   ]
 }

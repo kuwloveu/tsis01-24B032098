@@ -8,7 +8,7 @@
 
 ## Links
 
-- Website: https://khassanov-ramazan.freedev.app (InfinityFree free subdomain, HTTPS)
+- Website: https://rr-khassanov.infinityfree.me (InfinityFree free subdomain, HTTPS)
 - Repository: https://github.com/kuwloveu/tsis01-24B032098
 - Vibe-coding assistant: Claude (claude.ai), see `ai/` and `docs/05_ai_review.md`
 
