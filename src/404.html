@@ -20,6 +20,7 @@
       <a class="logo" href="/" data-i18n-attr="aria-label:logo.label" aria-label="Home">
         <span class="logo__prompt" aria-hidden="true">&gt;_</span><span class="logo__text">rk</span>
       </a>
+      <span class="root-badge" hidden>root@rk:~#</span>
       <div class="lang lang--end" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Choose language">
         <button class="lang__btn" type="button" data-lang="kk" data-testid="lang-kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
         <button class="lang__btn" type="button" data-lang="ru" data-testid="lang-ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
@@ -32,11 +33,12 @@
     <section class="error">
       <div class="container">
         <p class="error__code" aria-hidden="true">404</p>
-        <h1 class="error__title" data-i18n="e404.title">Page not found</h1>
+        <h1 class="error__title"><span data-decrypt data-seen="true" data-i18n="e404.title">Page not found</span></h1>
         <p class="error__text" data-i18n="e404.text">This page does not exist or has been moved.</p>
         <a class="btn btn--primary" href="/" data-i18n="e404.home">Back to home</a>
       </div>
     </section>
   </main>
+  <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

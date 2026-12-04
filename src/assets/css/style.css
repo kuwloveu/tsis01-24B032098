@@ -278,6 +278,42 @@ main:focus { outline: none; }
 .menu-btn[aria-expanded="true"] .menu-btn__bar:nth-child(2) { opacity: 0; }
 .menu-btn[aria-expanded="true"] .menu-btn__bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+/* ---------- Easter egg: root badge, toast, l33t theme ---------- */
+.root-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.root-badge[hidden] { display: none; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 70;
+  padding: 10px 16px;
+  background: var(--bg-raised);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+.toast:empty { display: none; }
+html.leet {
+  --accent: #6ee7a0;
+  --accent-dim: rgba(110, 231, 160, 0.14);
+  --accent-ink: #07140c;
+}
+
 /* ---------- Buttons and links ---------- */
 .btn {
   display: inline-flex;
@@ -596,6 +632,7 @@ main:focus { outline: none; }
 @media (max-width: 1099px) {
   .header__inner { gap: 10px; }
   .menu-btn { display: flex; }
+  .root-badge { display: none; }
   .lang { margin-left: auto; }
 
   .nav {

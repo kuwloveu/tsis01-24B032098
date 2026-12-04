@@ -1,5 +1,6 @@
 /* Personal website of Khassanov Ramazan — behaviour.
-   1) language switching (kk / ru / en)  2) mobile menu  3) scroll effects.
+   1) language switching (kk / ru / en)  2) decrypt animation of headings
+   3) hidden "l33t" mode (easter egg)  4) mobile menu  5) scroll effects.
    No external libraries, no network requests, no cookies. */
 (function () {
   "use strict";
@@ -9,6 +10,10 @@
   var root = document.documentElement;
   var dict = window.I18N || {};
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasIO = "IntersectionObserver" in window;
+
+  var currentLang = "en";
+  var leet = false;
 
   root.classList.add("js");
 
@@ -23,14 +28,13 @@
   function detectLang() {
     var saved = readSaved();
     if (LANGS.indexOf(saved) !== -1) return saved;
-    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-    nav = nav.toLowerCase();
+    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
     if (nav.indexOf("kk") === 0) return "kk";
     if (nav.indexOf("ru") === 0) return "ru";
     return "en";
   }
 
-  /* ---------- translation ---------- */
+  /* ---------- text lookup ---------- */
   function t(lang, key) {
     var table = dict[lang] || {};
     if (Object.prototype.hasOwnProperty.call(table, key)) return table[key];
@@ -38,14 +42,78 @@
     return (dict.en && dict.en[key]) || "";
   }
 
-  function applyLang(lang) {
-    if (LANGS.indexOf(lang) === -1) lang = "en";
-    var i, el;
+  var LEET_MAP = { a: "4", e: "3", i: "1", o: "0", s: "5", t: "7", b: "8", g: "6",
+                   A: "4", E: "3", I: "1", O: "0", S: "5", T: "7", B: "8", G: "6" };
+  function toLeet(str) {
+    return str.replace(/[aeiostbgAEIOSTBG]/g, function (c) { return LEET_MAP[c]; });
+  }
 
-    var textNodes = document.querySelectorAll("[data-i18n]");
-    for (i = 0; i < textNodes.length; i++) {
-      el = textNodes[i];
-      el.textContent = t(lang, el.getAttribute("data-i18n"));
+  // text shown for a key in the current mode
+  function text(key) {
+    return leet ? toLeet(t("en", key)) : t(currentLang, key);
+  }
+
+  /* ---------- decrypt animation ---------- */
+  var GLYPHS = {
+    en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*<>/",
+    ru: "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ0123456789#%&*<>/",
+    kk: "АӘБВГҒДЕЖЗИКҚЛМНҢОӨПРСТУҰҮФХҺЫІЭЮЯ0123456789#%&*<>/"
+  };
+  var KEEP = /[\s·.,:;!?()«»“”"'\/—–&-]/;
+  var runs = typeof WeakMap === "function" ? new WeakMap() : null;
+
+  function decrypt(el, finalText, glyphLang, duration) {
+    if (reduceMotion || !runs || !window.requestAnimationFrame) { el.textContent = finalText; return; }
+    var token = {};
+    runs.set(el, token);
+    var glyphs = GLYPHS[glyphLang] || GLYPHS.en;
+    var len = finalText.length;
+    var start = null;
+    duration = duration || Math.min(500 + len * 25, 1100);
+
+    function frame(ts) {
+      if (runs.get(el) !== token) return; // a newer run took over
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var revealed = Math.floor(p * len);
+      var out = "";
+      for (var i = 0; i < len; i++) {
+        var c = finalText.charAt(i);
+        out += (i < revealed || KEEP.test(c)) ? c : glyphs.charAt((Math.random() * glyphs.length) | 0);
+      }
+      el.textContent = out;
+      if (p < 1) window.requestAnimationFrame(frame);
+      else { el.textContent = finalText; runs.delete(el); }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  function inViewport(el) {
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < (window.innerHeight || document.documentElement.clientHeight);
+  }
+
+  /* ---------- render all texts ---------- */
+  function render(animate) {
+    var i, el, key;
+    var glyphLang = leet ? "en" : currentLang;
+
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (i = 0; i < nodes.length; i++) {
+      el = nodes[i];
+      key = el.getAttribute("data-i18n");
+      var value = text(key);
+      if (el.hasAttribute("data-decrypt")) {
+        // the accessible name of the heading always holds the real text
+        var heading = el.closest("h1, h2, h3");
+        if (heading) heading.setAttribute("aria-label", value);
+        if (animate && el.getAttribute("data-seen") === "true" && inViewport(el)) {
+          decrypt(el, value, glyphLang);
+          continue;
+        }
+        if (runs) runs.delete(el);
+      }
+      el.textContent = value;
     }
 
     // data-i18n-attr="alt:key;aria-label:key2"
@@ -55,37 +123,88 @@
       var pairs = el.getAttribute("data-i18n-attr").split(";");
       for (var j = 0; j < pairs.length; j++) {
         var parts = pairs[j].split(":");
-        if (parts.length === 2) el.setAttribute(parts[0].trim(), t(lang, parts[1].trim()));
+        if (parts.length === 2) el.setAttribute(parts[0].trim(), text(parts[1].trim()));
       }
     }
 
-    root.setAttribute("lang", lang);
+    root.setAttribute("lang", leet ? "en" : currentLang);
+    root.classList.toggle("leet", leet);
     var page = root.getAttribute("data-page") === "404" ? "404" : "";
-    document.title = t(lang, "meta.title" + page);
+    document.title = text("meta.title" + page);
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", t(lang, "meta.description" + page));
+    if (desc) desc.setAttribute("content", text("meta.description" + page));
 
     var buttons = document.querySelectorAll("[data-lang]");
     for (i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-lang") === lang ? "true" : "false");
+      var active = !leet && buttons[i].getAttribute("data-lang") === currentLang;
+      buttons[i].setAttribute("aria-pressed", active ? "true" : "false");
     }
+    var badge = document.querySelector(".root-badge");
+    if (badge) badge.hidden = !leet;
 
-    currentLang = lang;
     updateMenuLabel();
   }
 
-  var currentLang = detectLang();
+  function setLang(lang, animate) {
+    if (LANGS.indexOf(lang) === -1) lang = "en";
+    currentLang = lang;
+    leet = false;
+    render(animate);
+  }
+
+  /* ---------- easter egg: l33t mode ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.querySelector(".toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("is-shown");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("is-shown"); }, 2200);
+  }
+  function setLeet(on) {
+    if (leet === on) return;
+    leet = on;
+    render(true);
+    toast(on ? "[ ACCESS GRANTED ] root mode" : "[ LOGGED OUT ]");
+  }
+
+  function initEasterEgg() {
+    var typed = "";
+    document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "Escape" && leet && !isMenuOpen()) { setLeet(false); return; }
+      if (!e.key || e.key.length !== 1) return;
+      typed = (typed + e.key.toLowerCase()).slice(-4);
+      if (typed === "sudo") { typed = ""; setLeet(!leet); }
+    });
+
+    var logo = document.querySelector(".logo");
+    var taps = 0, tapTimer = null;
+    if (logo) {
+      logo.addEventListener("click", function () {
+        taps++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(function () { taps = 0; }, 1500);
+        if (taps >= 5) { taps = 0; setLeet(!leet); }
+      });
+    }
+
+    if (window.console && console.info) {
+      console.info("%c>_ psst... try typing `sudo` on this page", "color:#5ccfe6;font-family:monospace;font-size:13px");
+    }
+  }
 
   /* ---------- mobile menu ---------- */
   var menuBtn = document.querySelector('[data-testid="menu"]');
   var nav = document.getElementById("site-nav");
 
   function isMenuOpen() {
-    return menuBtn && menuBtn.getAttribute("aria-expanded") === "true";
+    return !!menuBtn && menuBtn.getAttribute("aria-expanded") === "true";
   }
   function updateMenuLabel() {
     if (!menuBtn) return;
-    menuBtn.setAttribute("aria-label", t(currentLang || "en", isMenuOpen() ? "menu.close" : "menu.open"));
+    menuBtn.setAttribute("aria-label", text(isMenuOpen() ? "menu.close" : "menu.open"));
   }
   function setMenu(open) {
     if (!menuBtn || !nav) return;
@@ -94,61 +213,58 @@
     updateMenuLabel();
   }
 
-  /* ---------- init ---------- */
-  function init() {
-    applyLang(currentLang);
-
-    var langButtons = document.querySelectorAll("[data-lang]");
-    for (var i = 0; i < langButtons.length; i++) {
-      langButtons[i].addEventListener("click", function () {
-        var lang = this.getAttribute("data-lang");
-        applyLang(lang);
-        save(lang);
-      });
-    }
-
-    if (menuBtn && nav) {
-      menuBtn.addEventListener("click", function () { setMenu(!isMenuOpen()); });
-      nav.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest("a")) setMenu(false);
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && isMenuOpen()) { setMenu(false); menuBtn.focus(); }
-      });
-      document.addEventListener("click", function (e) {
-        if (isMenuOpen() && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
-      });
-      window.matchMedia("(min-width: 1100px)").addEventListener("change", function (mq) {
-        if (mq.matches) setMenu(false);
-      });
-    }
-
-    initReveal();
-    initActiveLink();
-    initScrollEffects();
+  function initMenu() {
+    if (!menuBtn || !nav) return;
+    menuBtn.addEventListener("click", function () { setMenu(!isMenuOpen()); });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isMenuOpen()) { setMenu(false); menuBtn.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (isMenuOpen() && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+    });
+    var mq = window.matchMedia("(min-width: 1100px)");
+    var onChange = function (m) { if (m.matches) setMenu(false); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
   }
 
-  /* reveal sections on scroll */
+  /* ---------- scroll: reveal + first decrypt ---------- */
   function initReveal() {
     var items = document.querySelectorAll(".reveal");
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      for (var i = 0; i < items.length; i++) items[i].classList.add("is-visible");
+    var heads = document.querySelectorAll("[data-decrypt]");
+    var i;
+    if (reduceMotion || !hasIO) {
+      for (i = 0; i < items.length; i++) items[i].classList.add("is-visible");
+      for (i = 0; i < heads.length; i++) heads[i].setAttribute("data-seen", "true");
       return;
     }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
       });
     }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
-    for (var k = 0; k < items.length; k++) io.observe(items[k]);
+    for (i = 0; i < items.length; i++) io.observe(items[i]);
+
+    var hio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.setAttribute("data-seen", "true");
+        decrypt(el, text(el.getAttribute("data-i18n")), leet ? "en" : currentLang);
+        hio.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    for (i = 0; i < heads.length; i++) hio.observe(heads[i]);
   }
 
   /* highlight the nav link of the section in view */
   function initActiveLink() {
-    if (!("IntersectionObserver" in window)) return;
+    if (!hasIO) return;
     var links = document.querySelectorAll(".nav__link");
     var map = {};
     for (var i = 0; i < links.length; i++) map[links[i].getAttribute("href").slice(1)] = links[i];
@@ -182,6 +298,26 @@
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     }, { passive: true });
     update();
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    setLang(detectLang(), false);
+
+    var langButtons = document.querySelectorAll("[data-lang]");
+    for (var i = 0; i < langButtons.length; i++) {
+      langButtons[i].addEventListener("click", function () {
+        var lang = this.getAttribute("data-lang");
+        setLang(lang, true);
+        save(lang);
+      });
+    }
+
+    initMenu();
+    initReveal();
+    initActiveLink();
+    initScrollEffects();
+    initEasterEgg();
   }
 
   if (document.readyState === "loading") {
