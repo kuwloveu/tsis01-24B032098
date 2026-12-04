@@ -1,12 +1,12 @@
 # Testing, security and quality
 
-All test cases with results are in [tests.csv](tests.csv) (20 tests; every acceptance criterion AC-01 … AC-14 is covered at least once; T-15 … T-20 are extra security, performance and i18n tests).
+All test cases with results are in [tests.csv](tests.csv) (23 tests; every acceptance criterion AC-01 … AC-14 is covered at least once; T-15 … T-22 are extra security, performance, error-handling and i18n tests without an AC; T-23 is a second test for AC-14).
 
 ## Automated checks
 
 **Tool:** [tools/check_site.py](../tools/check_site.py), Python + Playwright (Chromium). Run with `python3 tools/check_site.py <url> <screenshot-dir>`.
 
-**What it checks (28 checks):**
+**What it checks (39 checks):**
 - the same keys exist in kk/ru/en, and every `data-i18n` key used in the HTML exists;
 - `meta charset` and `viewport` are present, all eight `data-section` blocks exist, every image has alt text, there are no `http://` assets;
 - the KK, RU and EN buttons change `<html lang>`, the title and the name, and the choice is remembered after a reload;
@@ -16,7 +16,8 @@ All test cases with results are in [tests.csv](tests.csv) (20 tests; every accep
 - decrypt headings settle to the real ru/kk title and `aria-label`, and re-run on a language switch;
 - easter egg: `sudo` turns on l33t mode (html lang `en`, badge); Esc and the language buttons leave it; 5 logo taps on mobile;
 - `prefers-reduced-motion: reduce`: all content is visible without animation;
-- the 404 page switches language.
+- the 404 page switches language;
+- regression checks for the review findings: R-01 … R-03 (menu focus, single Esc, accessible names) and V-01 … V-08 (i18n.js blocked keeps the English HTML, compact root badge on mobile, real alt and aria-labels in l33t mode, element-box overflow at 375 px, no-JS navigation, logged-out toast, scan line under 5 s).
 
 **Extra one-off measurements** (iteration 1):
 - no element is wider than the viewport at 320 / 375 / 414 / 768 / 1024 / 1100 / 1180 / 1280 / 1440 / 1920 px in all three languages;
@@ -28,6 +29,8 @@ All test cases with results are in [tests.csv](tests.csv) (20 tests; every accep
 | --- | --- | --- | --- |
 | First output (iteration 1) | local server | 21/21 checks passed | [first_output_checks.txt](evidence/first_output_checks.txt) |
 | Iteration 2 (decrypt, l33t) | local server | 28/28 checks passed | [checks_local_v1.txt](evidence/checks_local_v1.txt) |
+| After review 1 fixes (R-01 … R-09) | local server | 32/32 checks passed | [checks_local_v2.txt](evidence/checks_local_v2.txt) |
+| After review 2 fixes (V-01 … V-08) | local server | 39/39 checks passed | [checks_local_v3.txt](evidence/checks_local_v3.txt) |
 | Hosted site | https://rr-khassanov.infinityfree.me in Chrome (author's laptop) | all checks passed | [checks_hosted_v1.txt](evidence/checks_hosted_v1.txt) |
 
 The hosted site cannot be reached from the sandbox where Playwright runs (its network allows only package registries and GitHub). So the hosted checks were run in the author's real Chrome through the Claude in Chrome extension. The uploaded files were compared with the repository by SHA-1.
@@ -63,7 +66,9 @@ The results and the tester's feedback are recorded in the table below and in `te
 | D-05 | test review | console-error check listened to the wrong page | listener attached to the tested page | exchange-03 |
 | D-06 | file-size check | generated SVG/PNG files contained embedded C2PA metadata blocks (favicon 8 KB instead of 0.3 KB) | metadata stripped; `tools/strip_metadata.py` added | exchange-03 |
 | D-07 | deployment | hosting account 1 (created during the InfinityFree control-panel outage): "FTP login failed" in File Manager and FileZilla (530), also after a password change | new hosting account, site at https://rr-khassanov.infinityfree.me | exchange-05, 06_deployment.md |
-| D-08 | agentic review | see [05_ai_review.md](05_ai_review.md) | see review table | 05_ai_review.md |
+| D-08 | agentic review 1 | see [05_ai_review.md](05_ai_review.md) (R-01 … R-11) | see review table | 05_ai_review.md |
+| D-09 | agentic review 2 | if `i18n.js` failed, all texts and the title became empty; no-JS mobile menu was dead; l33t mode broke alt texts; scan line looped 19.5 s | see V-01 … V-08 | 05_ai_review.md, ai/exchange-06.md |
+| D-10 | own check while fixing V-02 | toast wrapped onto two lines at 375 px | `width: max-content` | 05_ai_review.md |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
@@ -72,5 +77,5 @@ The results and the tester's feedback are recorded in the table below and in `te
 - **Input validation:** the site has no forms, no query parameters it reads and no server-side code. The only input is the language code: it is read from localStorage and accepted only if it is one of `kk`, `ru`, `en`. All texts are inserted with `textContent`, never `innerHTML`, so dictionary content cannot inject markup.
 - **Secrets:** the repository and its history contain no passwords, tokens or keys (T-18). The deploy script asks for the FTP password interactively and never stores it. The password of the first hosting account was exposed once in the AI chat; that account was abandoned, and the password never entered the repository.
 - **Authentication:** none, by design (DD-03): there is no private content, so a login would only add attack surface.
-- **Failure handling:** if JavaScript is off, the page shows the English text from the HTML. If localStorage is blocked, the language still switches for the visit (try/catch). If a translation key is missing, English is shown and a console warning is logged. Wrong URLs get the 404 page. Every animation turns off under reduced motion.
+- **Failure handling:** if JavaScript is off, the page shows the English text from the HTML. If localStorage is blocked, the language still switches for the visit (try/catch). If a translation key is missing, English is shown and a console warning is logged; if `i18n.js` does not load at all, the English HTML text, title and `lang="en"` stay untouched (V-01). Without JavaScript the mobile navigation is shown as a plain list (V-06). Wrong URLs get the 404 page. Every animation turns off under reduced motion.
 - **Backup:** the GitHub repository is the source of truth. `src/` at tag `v1.0` can be re-uploaded with `tools/deploy_ftp.py` or the File Manager zip upload in minutes.
