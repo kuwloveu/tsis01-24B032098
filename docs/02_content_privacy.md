@@ -11,7 +11,7 @@ All text lives in one dictionary file, `src/assets/js/i18n.js`, with the same ke
 | `education` | KBTU, School of Information Technology and Engineering, Information Systems, 3rd year; Gymnasium No. 56 named after K. Satpayev | yes | yes | yes | Author |
 | `subjects` | Computer Networks, Web Development, Architecture of Computer Systems, Algorithms and Data Structures, Databases, OOP, one line each | yes | yes | yes | Author (course names as in the KBTU curriculum) |
 | `activities` | Kyokushin karate and boxing; singing and guitar; partner of the PDD Test information system (manages driving-school student logins and access as an individual entrepreneur, B2B); family electronics business (sold smartwatches, headphones and speakers from 13 to 16); TikTok @pddtest_ramazan (~5,000 followers, PDD theory and driving-test news) | yes | yes | yes | Author |
-| `projects` | Security part of the BIS team project "Online Shop" (scrypt hashing with hash upgrade, lockout after 5 wrong passwords, CSRF and open-redirect protection, CSP headers, secret key outside code, tests); beginner-level tools: Nmap, Wireshark, Nessus, Hashcat, JCrypTool; network device hardening (SSH instead of Telnet, password encryption, ACL, port security) | yes | yes | yes | Author; facts from the author's BIS individual report; team repository github.com/AltairAbenov/BIS-Project (public) |
+| `projects` | Security part of the BIS team project "Online Shop" — author's role: payments and security (scrypt hashing with hash upgrade, lockout after 5 wrong passwords in 15 minutes, CSRF and open-redirect protection, CSP and security headers, secret key outside code, 2-hour idle session timeout, payments table with one paid payment per order enforced by a unique index, 13 security tests); beginner-level tools: Nmap, Wireshark, Nessus, Hashcat, JCrypTool; network device hardening (SSH instead of Telnet, password encryption, ACL, port security) | yes | yes | yes | Author; facts from the author's BIS individual report; team repository github.com/AltairAbenov/BIS-Project (public) |
 | `plans` | Goal: cybersecurity specialist; next steps | yes | yes | yes | Author |
 | `contact` | E-mail r_khassanov@kbtu.kz, GitHub kuwloveu, TikTok @pddtest_ramazan | yes | yes | yes | Author |
 | `privacy` | What the site stores (only language choice in localStorage), no cookies / analytics / forms | yes | yes | yes | Author |
@@ -32,7 +32,7 @@ No certificates, diplomas or documents are published.
 | Personal detail | Classification | Reason |
 | --- | --- | --- |
 | Full name | Public | Needed to identify the author |
-| Student ID 24B032098 | Public in repository and form only, not on the site | Required by the course for the repository name; not useful to site visitors |
+| Student ID 24B032098 | Public in the repository name; appears on the site only inside the footer link to the source repository | Required by the course for the repository name; the repository is public anyway (decision R-04 in 05_ai_review.md) |
 | University, school, major, year | Public | Required content |
 | Previous school (gymnasium name and number) | Public | Required content; no years or class are given |
 | Completed subjects | Public | Required content |

@@ -5,7 +5,7 @@ FR-03,FR,,"Intro section shows the name, a short introduction, the cybersecurity
 FR-04,FR,,"Education section shows KBTU, School of Information Technology and Engineering, Information Systems major, 3rd year, and the previous school (Gymnasium No. 56 named after K. Satpayev)",high,1
 FR-05,FR,,"Subjects section lists completed courses (Computer Networks, Web Development, Architecture of Computer Systems, Algorithms and Data Structures, Databases, OOP) with an accurate one-line description each",high,1
 FR-06,FR,,"Activities section shows martial arts (Kyokushin karate, boxing), singing and guitar, work experience (partner of the PDD Test information system (manages driving-school student logins and access as an individual entrepreneur, B2B), family electronics business) and the TikTok account with a link",high,1
-FR-07,FR,,"Projects section shows the security part of the Online Shop team project, security tools used at a beginner level and network device hardening skills",high,1
+FR-07,FR,,"Projects section shows the author's part of the Online Shop team project (payments and security: scrypt, lockout, CSRF, CSP, session timeout, unique paid payment per order, 13 tests), security tools used at a beginner level and network device hardening skills",high,1
 FR-08,FR,,"Plans section describes the goal of becoming a cybersecurity specialist and next learning steps",high,1
 FR-09,FR,,"Contact section offers a mailto link to the university e-mail and links to GitHub and TikTok; a privacy section states what the site does and does not collect",high,1
 FR-10,FR,,"Navigation links to every section; on screens below 1100 px the section links collapse into a menu button (data-testid=menu) while the language buttons stay visible in the header",high,1
@@ -35,7 +35,7 @@ US-05,US,FR-07,"As a cybersecurity mentor I want to see real security work so th
 AC-07,AC,US-05,"Given the Projects section, When I read it, Then I see the Online Shop security work (scrypt hashing, login lockout, CSRF, CSP) and a working link to the repository",high,1
 US-06,US,FR-09,"As a visitor I want to contact the author without exposing more data than needed so that communication is safe for both sides",high,1
 AC-08,AC,US-06,"Given the Contact section, When I click the e-mail link, Then my mail client opens with r_khassanov@kbtu.kz and no phone number or address is shown anywhere",high,1
-AC-09,AC,US-06,"Given the Privacy section, When I read it, Then it states that no cookies, analytics or forms are used and only the language choice is stored in the browser",high,1
+AC-09,AC,US-06,"Given the Privacy section, When I read it, Then it states that the author sets no cookies and uses no analytics or forms, that only the language choice is stored in the browser, and what the hosting provider may log or set",high,1
 US-07,US,NFR-02,"As a keyboard or screen-reader user I want accessible navigation so that I can use the site without a mouse",high,2
 AC-10,AC,US-07,"Given the home page, When I press Tab, Then a skip link appears first and every link and button shows a visible focus outline",high,2
 AC-11,AC,US-07,"Given my system has reduced motion enabled, When I scroll, Then content is shown without movement animations",medium,2
