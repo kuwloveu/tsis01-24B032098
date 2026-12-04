@@ -59,6 +59,17 @@ It confirmed R-01, R-02, R-03, R-05, R-07 and R-09, found that R-06 was not full
 
 Found while checking V-02: on a 375 px screen the toast wrapped onto two lines, because with `left: 50%` it only had half of the width. Fixed with `width: max-content` (`style.css`).
 
-Second review summary: 5 accepted, 2 corrected, 1 rejected. After the fixes: `tools/check_site.py` passes 39/39 on a local server (`docs/evidence/checks_local_v3.txt`). CSS/JS versions were bumped to `?v=1.1`, and the build was re-uploaded and checked on the hosted site (06_deployment.md).
+| V-09 | (found during the refactoring review, ai/exchange-07.md) With `i18n.js` blocked, scrolling to a section heading still throws "Cannot read properties of null" because the heading observer called `decrypt()` without a null check, and the console shows 103 "missing key" warnings | accepted | Reproduced; my V-01 fix was incomplete and my test did not scroll. Fixed by the refactoring: one `strings()` lookup that every caller guards, and no warnings when there is no dictionary | `main.js` `strings()`, `hasDict`; new check "V-01b i18n.js blocked + scroll: no errors" (40/40, `docs/evidence/checks_local_v4.txt`) |
 
-**Total for both reviews: 12 accepted, 4 corrected, 3 rejected.**
+Second review summary: 6 accepted, 2 corrected, 1 rejected. After the fixes: `tools/check_site.py` passed 39/39 on a local server (`docs/evidence/checks_local_v3.txt`) and 40/40 after the refactoring (`checks_local_v4.txt`). CSS/JS versions were bumped to `?v=1.1` and then `?v=1.2`, and the build was re-uploaded and checked on the hosted site (06_deployment.md).
+
+**Total for both reviews: 13 accepted, 4 corrected, 3 rejected.**
+
+## Refactoring suggestions (ai/exchange-07.md)
+
+| ID | Suggestion | Decision | Reason | Evidence |
+| --- | --- | --- | --- | --- |
+| F-01 | Replace `t` / `text` / `label` and the scattered null checks with one `strings(key)` returning `{ shown, name }` | accepted | One place decides what is visible and what is announced; fixes V-09 | `main.js` `strings()` |
+| F-02 | Split `render()` into `applyTexts`, `applyAttrs`, `applyMeta`, `applyState`, with one `hasDict` guard | accepted | Each part is small and testable; a missing dictionary is handled in one line | `main.js` render section |
+| F-03 | One `setState(lang, leet, animate)` for language and l33t changes | accepted | The toast is read after the state change in exactly one place (V-07 cannot regress) | `main.js` `setState()` |
+| F-04 | (not to refactor) Merge the `sudo` and Escape keydown listeners | rejected (the reviewer advised against it too) | Merging could bring back the R-02 ordering bug | `main.js` `initEscape()` and `initEasterEgg()` stay separate |

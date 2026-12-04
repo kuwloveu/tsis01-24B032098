@@ -6,7 +6,7 @@ All test cases with results are in [tests.csv](tests.csv) (23 tests; every accep
 
 **Tool:** [tools/check_site.py](../tools/check_site.py), Python + Playwright (Chromium). Run with `python3 tools/check_site.py <url> <screenshot-dir>`.
 
-**What it checks (39 checks):**
+**What it checks (40 checks):**
 - the same keys exist in kk/ru/en, and every `data-i18n` key used in the HTML exists;
 - `meta charset` and `viewport` are present, all eight `data-section` blocks exist, every image has alt text, there are no `http://` assets;
 - the KK, RU and EN buttons change `<html lang>`, the title and the name, and the choice is remembered after a reload;
@@ -31,6 +31,7 @@ All test cases with results are in [tests.csv](tests.csv) (23 tests; every accep
 | Iteration 2 (decrypt, l33t) | local server | 28/28 checks passed | [checks_local_v1.txt](evidence/checks_local_v1.txt) |
 | After review 1 fixes (R-01 … R-09) | local server | 32/32 checks passed | [checks_local_v2.txt](evidence/checks_local_v2.txt) |
 | After review 2 fixes (V-01 … V-08) | local server | 39/39 checks passed | [checks_local_v3.txt](evidence/checks_local_v3.txt) |
+| After refactoring (F-01 … F-03, V-09) | local server | 40/40 checks passed | [checks_local_v4.txt](evidence/checks_local_v4.txt) |
 | Hosted site | https://rr-khassanov.infinityfree.me in Chrome (author's laptop) | all checks passed | [checks_hosted_v1.txt](evidence/checks_hosted_v1.txt) |
 
 The hosted site cannot be reached from the sandbox where Playwright runs (its network allows only package registries and GitHub). So the hosted checks were run in the author's real Chrome through the Claude in Chrome extension. The uploaded files were compared with the repository by SHA-1.
@@ -68,6 +69,7 @@ The results and the tester's feedback are recorded in the table below and in `te
 | D-07 | deployment | hosting account 1 (created during the InfinityFree control-panel outage): "FTP login failed" in File Manager and FileZilla (530), also after a password change | new hosting account, site at https://rr-khassanov.infinityfree.me | exchange-05, 06_deployment.md |
 | D-08 | agentic review 1 | see [05_ai_review.md](05_ai_review.md) (R-01 … R-11) | see review table | 05_ai_review.md |
 | D-09 | agentic review 2 | if `i18n.js` failed, all texts and the title became empty; no-JS mobile menu was dead; l33t mode broke alt texts; scan line looped 19.5 s | see V-01 … V-08 | 05_ai_review.md, ai/exchange-06.md |
+| D-11 | refactoring review (V-09) | with `i18n.js` blocked, scrolling threw a null error; 103 console warnings | one guarded `strings()` lookup; no warnings without a dictionary | 05_ai_review.md, exchange-07 |
 | D-10 | own check while fixing V-02 | toast wrapped onto two lines at 375 px | `width: max-content` | 05_ai_review.md |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
