@@ -359,9 +359,10 @@ main:focus { outline: none; }
 .intro__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 .intro__photo { margin: 0; position: relative; justify-self: start; width: fit-content; }
+.intro__photo picture { display: block; }
 .intro__photo img {
   width: 300px;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 16px;
   border: 1px solid var(--line);
