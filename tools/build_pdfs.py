@@ -37,7 +37,7 @@ th { background: #e9f5f7; }
 tr { page-break-inside: avoid; }
 code, pre { font-family: Plex, 'DejaVu Sans Mono', monospace; font-size: 8.5pt; }
 pre { background: #f4f6f8; border: 1px solid #ddd; padding: 6pt; white-space: pre-wrap; word-break: break-word; }
-img { max-width: 100%%; max-height: 210mm; display: block; margin: 6pt auto; border: 1px solid #ddd; }
+img { max-width: 100%%; max-height: 170mm; display: block; margin: 6pt auto; border: 1px solid #ddd; }
 .cover { text-align: left; margin-top: 40mm; }
 .cover p { font-size: 12pt; margin: 4pt 0; }
 .small { font-size: 9pt; color: #555; }
@@ -153,7 +153,7 @@ def report():
     parts.append(md(os.path.join(DOCS, "05_ai_review.md")))
     parts.append(md(os.path.join(DOCS, "06_deployment.md")))
     parts.append(figure("docs/evidence/hosted_desktop_en.png", "Hosted site, desktop, English"))
-    parts.append(figure("docs/evidence/local_mobile375_kk_full.png", "Mobile 375 px, Kazakh, full page (same build)"))
+    parts.append(figure("docs/evidence/local_mobile375_ru.png", "Mobile 375 px, Russian (same build, local)") + figure("docs/evidence/review2_mobile_leet.png", "Mobile 375 px, l33t mode with compact root badge"))
     parts.append(md(os.path.join(DOCS, "07_reflection.md")))
     parts.append(md(os.path.join(DOCS, "08_checkpoints.md")))
     render(page("TSIS #01 Report — Khassanov Ramazan", "\n".join(parts)), os.path.join(ROOT, "submission", "01_Report.pdf"))
