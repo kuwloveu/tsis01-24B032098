@@ -25,6 +25,7 @@ History: the first hosting account (`if0_43608715`, `khassanov-ramazan.freedev.a
 - First upload: 2026-12-04, 23:19 (UTC+5), commit `f80fe0a`.
 - Re-upload after the agentic-review fixes (R-01 … R-09): 2026-12-04, 23:37 (UTC+5), `src/` as of commit `11d3571` (sizes on the host match: index.html 17.07 KB, 404.html 2.22 KB, .htaccess 1.75 KB).
 - Re-upload after the second review (V-01 … V-08, assets `?v=1.1`): 2026-12-05, 00:05 (UTC+5); checked on the hosted site ([checks_hosted_v2.txt](evidence/checks_hosted_v2.txt)).
+- Re-upload after the refactoring (F-01 … F-03, V-09, assets `?v=1.2`): 2026-12-05, about 00:35 (UTC+5); checked on the hosted site ([checks_hosted_v3.txt](evidence/checks_hosted_v3.txt)).
 - Release `v1.0`: after the manual user test and the final documents (see the tag date in the repository).
 
 ## Deployment procedure
@@ -57,6 +58,7 @@ Full log: [evidence/checks_hosted_v1.txt](evidence/checks_hosted_v1.txt). Run in
 | CSP from `.htaccess` active (inline script, external image, external fetch blocked) | pass |
 | After the re-upload: `?v=1.0` on CSS/JS, review fixes present (checked with a cache-busting URL) | pass |
 | After the second re-upload: `?v=1.1`, V-03 / V-07 / V-08 fixes present, three languages | pass ([checks_hosted_v2.txt](evidence/checks_hosted_v2.txt)) |
+| After the refactoring re-upload: `?v=1.2`, three languages, markers, l33t labels, Esc | pass ([checks_hosted_v3.txt](evidence/checks_hosted_v3.txt)) |
 | Mobile on a real phone | manual test with another person (04_testing.md) |
 
 ## Hosting limitations
@@ -65,5 +67,5 @@ Full log: [evidence/checks_hosted_v1.txt](evidence/checks_hosted_v1.txt). Run in
 - **External scanners.** Header scanners (securityheaders.com) receive the anti-bot page, so they report missing security headers. The headers were verified in a real browser instead.
 - **Reliability.** During this project InfinityFree had a 23-hour control-panel outage, a 4-hour members-area outage and dashboard 504 errors (status.infinityfree.com).
 - **Placeholder file.** InfinityFree's `index2.html` is still in `htdocs`; `index.html` is served first, so visitors do not see it.
-- **Caching.** Browsers that cached the first upload could show old HTML until the cache expires. Since the re-upload, HTML is sent with `no-cache` and CSS/JS carry `?v=1.0`.
+- **Caching.** Browsers that cached the first upload could show old HTML until the cache expires. Since the re-upload, HTML is sent with `no-cache` and CSS/JS carry a version (`?v=1.2` now).
 - **No server-side features.** The free plan has PHP and MySQL, but the site uses neither (no forms, no login).
