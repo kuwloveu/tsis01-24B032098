@@ -106,7 +106,7 @@ window.I18N = {
     "contact.tiktok": "TikTok",
 
     "privacy.title": "Құпиялылық",
-    "privacy.p1": "Бұл сайт cookie-файлдарды, аналитиканы немесе формаларды қолданбайды және келушілер туралы деректер жинамайды.",
+    "privacy.p1": "Мен cookie-файлдарды орнатпаймын, аналитика мен формаларды қолданбаймын және келушілер туралы деректер жинамаймын.",
     "privacy.p2": "Сақталатын жалғыз нәрсе — таңдаған тіліңіз. Ол тек сіздің браузеріңізде (localStorage) тұрады, оны браузер баптауларынан кез келген уақытта өшіре аласыз.",
     "privacy.p3": "Хостинг провайдері (InfinityFree) стандартты сервер журналдарын жүргізуі және боттардан қорғау үшін техникалық cookie орнатуы мүмкін.",
     "privacy.p4": "Байланыс деректерін әдейі жарияладым; оларды спам үшін пайдаланбауыңызды сұраймын.",
@@ -116,7 +116,10 @@ window.I18N = {
 
     "e404.title": "Бет табылмады",
     "e404.text": "Бұл бет жоқ немесе басқа жерге көшірілген.",
-    "e404.home": "Басты бетке оралу"
+    "e404.home": "Басты бетке оралу",
+
+    "toast.on": "[ ҚОЛЖЕТІМДІЛІК БЕРІЛДІ ] root режимі",
+    "toast.off": "[ ЖҮЙЕДЕН ШЫҚТЫҢЫЗ ]"
   },
 
   ru: {
@@ -224,7 +227,7 @@ window.I18N = {
     "contact.tiktok": "TikTok",
 
     "privacy.title": "Конфиденциальность",
-    "privacy.p1": "Этот сайт не использует cookie, аналитику и формы и не собирает данные о посетителях.",
+    "privacy.p1": "Сам я не ставлю cookie, не использую аналитику и формы и не собираю данные о посетителях.",
     "privacy.p2": "Сохраняется только выбранный вами язык. Он хранится в вашем браузере (localStorage), и его можно удалить в настройках браузера в любой момент.",
     "privacy.p3": "Хостинг-провайдер (InfinityFree) может вести стандартные серверные журналы и ставить технический cookie для защиты от ботов.",
     "privacy.p4": "Контактные данные я опубликовал сознательно; пожалуйста, не используйте их для спама.",
@@ -234,7 +237,10 @@ window.I18N = {
 
     "e404.title": "Страница не найдена",
     "e404.text": "Такой страницы нет или она была перемещена.",
-    "e404.home": "Вернуться на главную"
+    "e404.home": "Вернуться на главную",
+
+    "toast.on": "[ ДОСТУП РАЗРЕШЁН ] режим root",
+    "toast.off": "[ ВЫХОД ИЗ СИСТЕМЫ ]"
   },
 
   en: {
@@ -342,7 +348,7 @@ window.I18N = {
     "contact.tiktok": "TikTok",
 
     "privacy.title": "Privacy",
-    "privacy.p1": "This site uses no cookies, analytics or forms and does not collect data about visitors.",
+    "privacy.p1": "I do not set cookies, use analytics or forms, and I do not collect data about visitors.",
     "privacy.p2": "The only thing saved is your language choice. It stays in your own browser (localStorage), and you can clear it in your browser settings at any time.",
     "privacy.p3": "The hosting provider (InfinityFree) may keep standard server logs and set a technical cookie to protect against bots.",
     "privacy.p4": "I published my contact details on purpose; please do not use them for spam.",
@@ -352,6 +358,9 @@ window.I18N = {
 
     "e404.title": "Page not found",
     "e404.text": "This page does not exist or has been moved.",
-    "e404.home": "Back to home"
+    "e404.home": "Back to home",
+
+    "toast.on": "[ ACCESS GRANTED ] root mode",
+    "toast.off": "[ LOGGED OUT ]"
   }
 };
