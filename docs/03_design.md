@@ -79,7 +79,7 @@ See the sequence diagram for the exact flow.
 - Section headings carry `data-decrypt`. When a heading first enters the viewport, or the language changes while it is visible, `main.js` replaces not-yet-revealed characters with random characters of the current alphabet (Latin, Russian or Kazakh Cyrillic) and reveals the real text left to right in 0.5–1.1 s. Spaces and punctuation stay fixed, and the heading font is monospaced, so the width does not jump.
 - The heading `aria-label` is set to the real text on every render, so screen readers and automated checks never read the random characters. The main `<h1>` (name) is not animated on purpose.
 - The animation is skipped under `prefers-reduced-motion`; a newer run cancels an older one on the same element.
-- Easter egg: typing `sudo` or tapping the logo 5 times within 1.5 s switches to a l33t mode built from the English dictionary (a→4, e→3, i→1, o→0, s→5, t→7, b→8, g→6), with a green accent, a `root@rk:~#` badge and a status toast. `<html lang>` stays `en`. Esc or any language button returns to the selected language; the mode is never saved.
+- Easter egg: typing `sudo` or tapping the logo 5 times within 1.5 s switches to a l33t mode built from the English dictionary (a→4, e→3, i→1, o→0, s→5, t→7, b→8, g→6), with a red accent, a `root@rk:~#` badge and a status toast. `<html lang>` stays `en`. Esc or any language button returns to the selected language; the mode is never saved.
 
 ## Storage
 
