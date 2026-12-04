@@ -166,14 +166,13 @@
     if (leet === on) return;
     leet = on;
     render(true);
-    toast(on ? "[ ACCESS GRANTED ] root mode" : "[ LOGGED OUT ]");
+    toast(text(on ? "toast.on" : "toast.off"));
   }
 
   function initEasterEgg() {
     var typed = "";
     document.addEventListener("keydown", function (e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.key === "Escape" && leet && !isMenuOpen()) { setLeet(false); return; }
       if (!e.key || e.key.length !== 1) return;
       typed = (typed + e.key.toLowerCase()).slice(-4);
       if (typed === "sudo") { typed = ""; setLeet(!leet); }
@@ -211,6 +210,11 @@
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     nav.classList.toggle("is-open", open);
     updateMenuLabel();
+    if (open) {
+      // move keyboard focus into the opened menu (the nav comes earlier in the DOM)
+      var first = nav.querySelector("a");
+      if (first) first.focus();
+    }
   }
 
   function initMenu() {
@@ -218,9 +222,6 @@
     menuBtn.addEventListener("click", function () { setMenu(!isMenuOpen()); });
     nav.addEventListener("click", function (e) {
       if (e.target.closest && e.target.closest("a")) setMenu(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && isMenuOpen()) { setMenu(false); menuBtn.focus(); }
     });
     document.addEventListener("click", function (e) {
       if (isMenuOpen() && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
@@ -300,6 +301,15 @@
     update();
   }
 
+  /* one Escape handler: close the menu first; only a second Esc leaves l33t mode */
+  function initEscape() {
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (isMenuOpen()) { setMenu(false); if (menuBtn) menuBtn.focus(); return; }
+      if (leet) setLeet(false);
+    });
+  }
+
   /* ---------- init ---------- */
   function init() {
     setLang(detectLang(), false);
@@ -314,6 +324,7 @@
     }
 
     initMenu();
+    initEscape();
     initReveal();
     initActiveLink();
     initScrollEffects();
