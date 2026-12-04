@@ -24,6 +24,7 @@ History: the first hosting account (`if0_43608715`, `khassanov-ramazan.freedev.a
 
 - First upload: 2026-12-04, 23:19 (UTC+5), commit `f80fe0a`.
 - Re-upload after the agentic-review fixes (R-01 … R-09): 2026-12-04, 23:37 (UTC+5), `src/` as of commit `11d3571` (sizes on the host match: index.html 17.07 KB, 404.html 2.22 KB, .htaccess 1.75 KB).
+- Re-upload after the second review (V-01 … V-08, assets `?v=1.1`): 2026-12-05, 00:05 (UTC+5); checked on the hosted site ([checks_hosted_v2.txt](evidence/checks_hosted_v2.txt)).
 - Release `v1.0`: after the manual user test and the final documents (see the tag date in the repository).
 
 ## Deployment procedure
@@ -37,6 +38,7 @@ History: the first hosting account (`if0_43608715`, `khassanov-ramazan.freedev.a
 
 - [Hosted, desktop, English](evidence/hosted_desktop_en.png)
 - [Hosted, desktop, Russian](evidence/hosted_desktop_ru.png)
+- [Hosted, desktop, Kazakh, v1.1](evidence/hosted_desktop_kk_v11.png)
 - Mobile (375 px) screenshots of the same build: [Russian](evidence/local_mobile375_ru.png), [Kazakh, full page](evidence/local_mobile375_kk_full.png), [menu open](evidence/local_mobile375_menu_open.png)
 
 ## Checks on hosted site
@@ -54,6 +56,7 @@ Full log: [evidence/checks_hosted_v1.txt](evidence/checks_hosted_v1.txt). Run in
 | `/no-such-page` returns status 404 with the site's own 404 page | pass |
 | CSP from `.htaccess` active (inline script, external image, external fetch blocked) | pass |
 | After the re-upload: `?v=1.0` on CSS/JS, review fixes present (checked with a cache-busting URL) | pass |
+| After the second re-upload: `?v=1.1`, V-03 / V-07 / V-08 fixes present, three languages | pass ([checks_hosted_v2.txt](evidence/checks_hosted_v2.txt)) |
 | Mobile on a real phone | manual test with another person (04_testing.md) |
 
 ## Hosting limitations
