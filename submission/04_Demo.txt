@@ -1,4 +1,9 @@
-URL: https://
-Commit: v1.0
-Test credentials: see submission form / not required
+URL: https://rr-khassanov.infinityfree.me
+Commit: v1.0 (full 40-character SHA: git rev-parse v1.0, also entered in the submission form)
+Test credentials: not required (the site has no login)
 Known limitations:
+- InfinityFree runs a JavaScript anti-bot check on the first visit (redirect to ?i=1) and sets a technical cookie (__test); the site itself sets no cookies.
+- Kazakh and Russian texts are rendered by JavaScript; with JavaScript disabled the page shows the English version.
+- External security-header scanners receive the InfinityFree anti-bot page, so they do not see the headers; the Content-Security-Policy was verified in a real browser.
+- Free hosting: occasional InfinityFree control-panel, dashboard and FTP outages; the first hosting account could not be used because its FTP login never worked.
+- InfinityFree placeholder index2.html remains in htdocs; index.html is served first.
