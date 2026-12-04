@@ -301,6 +301,8 @@ main:focus { outline: none; }
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.9rem;
+  width: max-content;
+  max-width: calc(100vw - 32px);
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, 16px);
@@ -607,7 +609,7 @@ html.leet {
   .terminal .t3 { animation-delay: 0.5s; }
   .terminal .t4 { animation-delay: 0.75s; }
 
-  .intro__scan { animation: scan 6s linear 1.5s 3; }
+  .intro__scan { animation: scan 4s linear 1.2s 1; }
   .intro__photo::before { animation: frame 1.2s var(--ease) 0.6s both; }
 }
 
@@ -631,11 +633,13 @@ html.leet {
 
 @media (max-width: 1099px) {
   .header__inner { gap: 10px; }
-  .menu-btn { display: flex; }
-  .root-badge { display: none; }
+  .js .menu-btn { display: flex; }
+  .root-badge { font-size: 0; padding: 2px 7px; }
+  .root-badge::before { content: "#"; font-size: 0.85rem; }
   .lang { margin-left: auto; }
 
-  .nav {
+  /* the drop-down needs JavaScript; without it the links stay visible (see below) */
+  .js .nav {
     position: fixed;
     top: var(--header-h);
     left: 0;
@@ -649,15 +653,21 @@ html.leet {
     transform: translateY(-8px);
     transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s;
   }
-  .nav.is-open {
+  .js .nav.is-open {
     visibility: visible;
     opacity: 1;
     transform: none;
     transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s;
   }
-  .nav__list { flex-direction: column; gap: 0; }
-  .nav__link { font-size: 1rem; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+  .js .nav__list { flex-direction: column; gap: 0; }
+  .js .nav__link { font-size: 1rem; padding: 14px 4px; border-bottom: 1px solid var(--line); }
   .nav__link::after { display: none; }
+
+  /* no JavaScript: section links wrap under the logo instead of a dead menu button */
+  html:not(.js) .header { height: auto; }
+  html:not(.js) .header__inner { flex-wrap: wrap; padding-block: 10px; }
+  html:not(.js) .nav { order: 3; width: 100%; margin: 0; }
+  html:not(.js) .nav__list { flex-wrap: wrap; }
 
 }
 

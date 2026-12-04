@@ -39,7 +39,8 @@
     var table = dict[lang] || {};
     if (Object.prototype.hasOwnProperty.call(table, key)) return table[key];
     if (window.console) console.warn("[i18n] missing key '" + key + "' for '" + lang + "'");
-    return (dict.en && dict.en[key]) || "";
+    if (dict.en && Object.prototype.hasOwnProperty.call(dict.en, key)) return dict.en[key];
+    return null; // unknown key: caller keeps the text that is already in the HTML
   }
 
   var LEET_MAP = { a: "4", e: "3", i: "1", o: "0", s: "5", t: "7", b: "8", g: "6",
@@ -48,9 +49,15 @@
     return str.replace(/[aeiostbgAEIOSTBG]/g, function (c) { return LEET_MAP[c]; });
   }
 
-  // text shown for a key in the current mode
+  // visible text for a key in the current mode (l33t only changes what is seen)
   function text(key) {
-    return leet ? toLeet(t("en", key)) : t(currentLang, key);
+    if (!leet) return t(currentLang, key);
+    var v = t("en", key);
+    return v === null ? null : toLeet(v);
+  }
+  // text for attributes and accessible names: always real words (alt, aria-label)
+  function label(key) {
+    return t(leet ? "en" : currentLang, key);
   }
 
   /* ---------- decrypt animation ---------- */
@@ -103,10 +110,12 @@
       el = nodes[i];
       key = el.getAttribute("data-i18n");
       var value = text(key);
+      if (value === null) continue;
       if (el.hasAttribute("data-decrypt")) {
         // the accessible name of the heading always holds the real text
         var heading = el.closest("h1, h2, h3");
-        if (heading) heading.setAttribute("aria-label", value);
+        var name = label(key);
+        if (heading && name !== null) heading.setAttribute("aria-label", name);
         if (animate && el.getAttribute("data-seen") === "true" && inViewport(el)) {
           decrypt(el, value, glyphLang);
           continue;
@@ -123,16 +132,21 @@
       var pairs = el.getAttribute("data-i18n-attr").split(";");
       for (var j = 0; j < pairs.length; j++) {
         var parts = pairs[j].split(":");
-        if (parts.length === 2) el.setAttribute(parts[0].trim(), text(parts[1].trim()));
+        if (parts.length !== 2) continue;
+        var attrValue = label(parts[1].trim());
+        if (attrValue !== null) el.setAttribute(parts[0].trim(), attrValue);
       }
     }
 
-    root.setAttribute("lang", leet ? "en" : currentLang);
+    // without a dictionary (i18n.js failed to load) the page keeps its English HTML and lang="en"
+    if (dict.en) root.setAttribute("lang", leet ? "en" : currentLang);
     root.classList.toggle("leet", leet);
     var page = root.getAttribute("data-page") === "404" ? "404" : "";
-    document.title = text("meta.title" + page);
+    var title = text("meta.title" + page);
+    if (title !== null) document.title = title;
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", text("meta.description" + page));
+    var descText = label("meta.description" + page);
+    if (desc && descText !== null) desc.setAttribute("content", descText);
 
     var buttons = document.querySelectorAll("[data-lang]");
     for (i = 0; i < buttons.length; i++) {
@@ -147,16 +161,18 @@
 
   function setLang(lang, animate) {
     if (LANGS.indexOf(lang) === -1) lang = "en";
+    var wasLeet = leet;
     currentLang = lang;
     leet = false;
     render(animate);
+    if (wasLeet) toast(text("toast.off"));
   }
 
   /* ---------- easter egg: l33t mode ---------- */
   var toastTimer = null;
   function toast(msg) {
     var el = document.querySelector(".toast");
-    if (!el) return;
+    if (!el || !msg) return;
     el.textContent = msg;
     el.classList.add("is-shown");
     clearTimeout(toastTimer);
@@ -203,7 +219,8 @@
   }
   function updateMenuLabel() {
     if (!menuBtn) return;
-    menuBtn.setAttribute("aria-label", text(isMenuOpen() ? "menu.close" : "menu.open"));
+    var name = label(isMenuOpen() ? "menu.close" : "menu.open");
+    if (name !== null) menuBtn.setAttribute("aria-label", name);
   }
   function setMenu(open) {
     if (!menuBtn || !nav) return;
