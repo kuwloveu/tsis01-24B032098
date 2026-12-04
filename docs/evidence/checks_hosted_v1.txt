@@ -1,0 +1,48 @@
+Checks on the hosted site https://rr-khassanov.infinityfree.me
+Date: 2026-12-04 (UTC+5), browser: Google Chrome on macOS (author's laptop), driven by the AI assistant through the Claude in Chrome extension.
+Files on the host were uploaded from the repository (zip built from src/ at commit f80fe0a); SHA-1 of every file was compared with the repository.
+
+1. HTTPS
+   - https://rr-khassanov.infinityfree.me/ opens without certificate warnings (InfinityFree system-wide certificate).
+   - http://rr-khassanov.infinityfree.me/ -> redirected to https://rr-khassanov.infinityfree.me/ (.htaccess rule).
+   - First visit goes through the InfinityFree anti-bot check (?i=1) which sets the cookie "__test".
+
+2. Page structure (document on the hosted page)
+   - data-section: intro, education, subjects, activities, projects, plans, contact, privacy
+   - data-testid: lang-kk, lang-ru, lang-en, menu
+   - images with empty alt: none; http:// references: 0
+   - navigation status 200; 11 resources, all status 200; transfer ~150 KB
+     (inter-latin 47 KB, inter-cyrillic 19 KB, plex-mono 4 files 48 KB, photo.webp 12 KB, i18n.js 8 KB, style.css 5 KB, main.js 4 KB, favicon <1 KB, HTML 5 KB)
+
+3. Languages (click lang buttons)
+   kk: html lang=kk, title "Хасанов Рамазан — ҚБТУ студенті, болашақ киберқауіпсіздік маманы", h1 "Хасанов Рамазан"
+   ru: html lang=ru, title "Хасанов Рамазан — студент КБТУ, будущий специалист по кибербезопасности", h1 "Хасанов Рамазан"
+   en: html lang=en, title "Khassanov Ramazan — KBTU student, future cybersecurity specialist", h1 "Khassanov Ramazan"
+   reload after RU: html lang=ru, RU aria-pressed=true, localStorage lang=ru
+
+4. Decrypt and easter egg
+   - RU, Projects heading after 1.8 s: text = aria-label = "Проекты и навыки"
+   - keys "sudo": html lang=en, class leet, root badge visible, heading "Pr0j3c75 & 5k1ll5", --accent #ff5f57
+   - Esc: html lang=ru, leet off, heading "Проекты и навыки"
+
+5. 404
+   https://rr-khassanov.infinityfree.me/no-such-page -> HTTP 404, data-page=404, h1 "Page not found", styled (background rgb(14,16,18)), language switch works
+
+6. Content-Security-Policy (no <meta> CSP in HTML, so it comes from the HTTP header set in .htaccess)
+   Injected inline <script> -> blocked (script-src-elem), not executed
+   new Image() from https://example.com -> blocked (img-src)
+   fetch('https://example.com/') -> blocked (connect-src)
+   Note: securityheaders.com graded the site F because it received the InfinityFree anti-bot page (Expires 1970, no-cache), not the site.
+
+7. Links
+   https://www.tiktok.com/@pddtest_ramazan, https://github.com/AltairAbenov/BIS-Project, https://github.com/kuwloveu,
+   https://github.com/kuwloveu/tsis01-24B032098 (all target=_blank rel="noopener noreferrer"), mailto:r_khassanov@kbtu.kz
+   GitHub repositories reachable (git ls-remote).
+
+8. Repository secrets / privacy scan (author's machine, 26 commits, all branches)
+   git log -p --all: no added lines with password/token/secret/api key assignments; leaked FTP password of the old hosting account: 0 occurrences.
+   grep for Kazakhstan phone number patterns in src/: 0 matches.
+
+9. Limitation of this run
+   The desktop Chrome window cannot be narrowed to 375 px, so the 375 px checks were run with Playwright on a local server
+   serving the identical files (see checks_local_v1.txt) and must be repeated on a real phone in the manual test.
