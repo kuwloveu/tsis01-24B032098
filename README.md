@@ -10,7 +10,7 @@
 
 - Website: https://rr-khassanov.infinityfree.me (InfinityFree free subdomain, HTTPS)
 - Repository: https://github.com/kuwloveu/tsis01-24B032098
-- Vibe-coding assistant: Claude (claude.ai), see `ai/` and `docs/05_ai_review.md`
+- Vibe-coding assistant: Claude (claude.ai). The chat is private; the exact prompts and responses are in `ai/` (https://github.com/kuwloveu/tsis01-24B032098/tree/main/ai) and `submission/03_AI_Evidence.pdf`
 
 ## Scope
 

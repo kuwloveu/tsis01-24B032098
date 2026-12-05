@@ -1,5 +1,6 @@
 Repository: https://github.com/kuwloveu/tsis01-24B032098
-Vibe platform project: VIBE_LINK_TODO
+Vibe platform project: https://github.com/kuwloveu/tsis01-24B032098/tree/main/ai
+  (the Claude chat itself is private; exact prompts and complete responses are in ai/exchange-01..07.md and submission/03_AI_Evidence.pdf)
 Vibe platform: Claude (claude.ai), model Claude Opus 5.5
 Release: tag v1.0
 Contents: complete source (src/), README.md, AGENTS.md (repository instructions), docs/diagrams/ (Mermaid and SVG diagram sources), LICENSES.md (sources and licenses), tools/ (check and deploy scripts)
