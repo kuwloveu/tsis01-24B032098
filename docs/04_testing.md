@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All test cases with results are in [tests.csv](tests.csv) (23 tests; every acceptance criterion AC-01 … AC-14 is covered at least once; T-15 … T-22 are extra security, performance, error-handling and i18n tests without an AC; T-23 is a second test for AC-14).
+All test cases with results are in [tests.csv](tests.csv) (24 tests; every acceptance criterion AC-01 … AC-14 is covered at least once; T-15 … T-22 are extra security, performance, error-handling and i18n tests without an AC; T-23 is a second test for AC-14; T-24 is the manual test with another person).
 
 ## Automated checks
 
@@ -38,7 +38,7 @@ The hosted site cannot be reached from the sandbox where Playwright runs (its ne
 
 ## Manual user testing
 
-**Status: to be completed with another person (a fellow KBTU student) on a phone before the v1.0 tag.**
+**Status: done.** A fellow KBTU student ran the checklist below on his own phone (iPhone 17 Pro, Safari) on the hosted site before the v1.0 tag.
 
 Checklist for the tester (about 15 minutes, any phone, no login needed):
 1. Open https://rr-khassanov.infinityfree.me. Is the page readable without zooming, and is there no sideways scrolling?
@@ -50,11 +50,11 @@ Checklist for the tester (about 15 minutes, any phone, no login needed):
 7. Tap the `>_ rk` logo 5 times quickly. What happens? How do you get back?
 8. What was confusing or broken? What would you change?
 
-The results and the tester's feedback are recorded in the table below and in `tests.csv` as manual tests.
+The results and the tester's feedback are recorded in the table below and in `tests.csv` (T-24).
 
 | Tester | Device / browser | Date | Findings | Changes made |
 | --- | --- | --- | --- | --- |
-| *(fellow KBTU student, name not published)* | | | | |
+| Fellow KBTU student (name not published) | iPhone 17 Pro, Safari | 2026-12-05 | Reported that all 8 checklist steps worked; no defects and no confusing parts reported. No other details were reported | None needed |
 
 ## Defects and corrections
 

@@ -59,7 +59,7 @@ Full log: [evidence/checks_hosted_v1.txt](evidence/checks_hosted_v1.txt). Run in
 | After the re-upload: `?v=1.0` on CSS/JS, review fixes present (checked with a cache-busting URL) | pass |
 | After the second re-upload: `?v=1.1`, V-03 / V-07 / V-08 fixes present, three languages | pass ([checks_hosted_v2.txt](evidence/checks_hosted_v2.txt)) |
 | After the refactoring re-upload: `?v=1.2`, three languages, markers, l33t labels, Esc | pass ([checks_hosted_v3.txt](evidence/checks_hosted_v3.txt)) |
-| Mobile on a real phone | manual test with another person (04_testing.md) |
+| Mobile on a real phone (iPhone 17 Pro, Safari) | pass: manual test with another person, T-24 in tests.csv |
 
 ## Hosting limitations
 
